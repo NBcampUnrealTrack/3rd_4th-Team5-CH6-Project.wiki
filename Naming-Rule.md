@@ -1,100 +1,153 @@
 #pragma once
 
-// 1. 코드 컨밴션 
-// 파일 단위 구조 처리
-
-// :: 모든 파일은 다음과 같은 큰 목차로 구분한다. // 
-
-// 1. 해당 파일의 클래스 및 이하 단위 게터, 델리게이트등은 최상단에 위치한다.
-
-// 2. 라이프 사이클, 게임 사이클은 그 아래에 위치한다.
-
-// 3. 외부에서 쓰는 API와 내부에서 쓰는 API를 구별하지 않고 "하나의 섹션"에 뭉쳐서 저장한다. 
-// 예를 들어 "카메라" "스프링암" 관련 API 는 "시점"이라는 섹션에 뭉칠 수 있으므로 하나의 섹션에 뭉쳐서 저장한다.
-
-// 4. 하나의 섹션은 "외부 API, 내부 API, 외부에서 쓸 수 있는 데이터, 내부에서만 쓰는 데이터 순으로 정리해서 저장한다."
-
-// 5. 모든 파일 섹션은 반드시 "구분줄", "region 표시" "내부 표시말"을 붙인다.
-
-// 6. 내부 표시말은 반드시 위아래 - 가 20개씩 들어간다.
-
-// 7. 섹션마다 반드시 독립적인 접근 지정자를 부여한다.
-
-// 8. 라이프 사이클, 게임 사이클은 전부 public으로 고정한다.
-
-// 9. 데이터나 API는 무슨 일을 하는 함수인지 반드시 상단에 주석으로 설명한다.
-
-// 아래는 예시
-
-/*
-
-UClASS()
-
-UCLASS()
-class TINYSURVIVOR_API MyCharacter : public ACharacter
-{
-	GENERATED_BODY()
-	
-//======================================================================================================================
-#pragma region 게터
-
-	//--------------------
-	// 게터 
-	//--------------------
-	
-public :
-	static MyCharacter* GetMyCharacter();
-
-#pragam endrigon 
-//======================================================================================================================
-#pragma region 라이프 사이클
-
-	//--------------------
-	// 라이프 사이클
-	//--------------------
-	
-public :
-	// 생성자
-	MyCharacter();
-	
-	// 비긴 플레이 함수
-	virtual void BeginPlay() override;
-
-#pragam endrigon 
-//======================================================================================================================
-#pragma region 카메라
-
-	//--------------------
-	// 카메라
-	//--------------------
-	
-public : 
-	// 스프링 암 및 카메라 게터
-	FORCEINLINE USpringArmComponent* GetSpringArmComponent() const { return SpringArmComponent; }
-	FORCEINLINE UCameraComponent* GetCameraComponent() const { return CameraComponent; }
-	
-	// 스프링 암 컴포넌트
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category = "Camera" , meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<class USpringArmComponent> SpringArmComponent;
-	
-	// 카메라 컴포넌트
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly,Category = "Camera", meta = (AllowPrivateAccess = "true"))
-	TObjectPtr<class UCameraComponent> CameraComponent;
-	
-protected:
-	//shoulder Switch 설정 오프셋 값 (우측)	
-	UPROPERTY(EditAnywhere, Category="ShoulderSwitchCamera")
-	float RightShoulderOffset = 40.0f;
-
-	//shoulder Switch 설정 오프세 값 (좌측)	
-	UPROPERTY(EditAnywhere, Category = "ShoulderSwitchCamera")
-	float LeftShoulderOffset = -80.0f;
-	
-	// 오프셋 적용시 오른쪽 어깨인지 확인하는 변수
-	bool bIsRightShoulder = true; 
-
-#pragam endrigon 
-//======================================================================================================================
 
 
-*/
+	// 0. 변수 관련 //
+
+	// bool 값은 bIS 또는 bCan 로 시작한다.
+
+	// 그 외 다른 데이터 값은 반드시 이 데이터 무얼 가리키는지 명확하게 적는다 (길어져도 상관없음)
+
+	// FStruct 는 반드시 Data 라고 뒤에 붙인다.
+
+	// TArray 는 반드시 Array 라고 뒤에 붙인다. 
+
+	// TMap 는 반드시 Map 라고 뒤에 붙인다.
+
+	// 그 외 다른 변수들도 뒤에 자신을 가리키는 값을 적는다. (float, int, duble 같은 기본 자료형은 제외) 
+
+
+	// 클래스, 컴포넌트 관련
+	// 클래스의 경우 Actor, Pawn, Character 에 따라 뒤에 붙인다. 
+	// 컴포넌트의 경우 Comp 라고 뒤에 붙인다.
+
+
+
+	// 1. 리플리케이트되는 변수 관련
+
+	// 복제가 되는 변수는 반드시 끝에 _Rep 라고 붙인다.
+
+
+
+	// 1.5 전역 상수 또는 매크로
+
+	// 전부 대문자로 표기한다. #define MAX_PLAYER_COUNT 4
+
+
+
+	// 1.6 이벤트 또는 델리게이트 관련
+
+	// 공통 : 이벤트, 델리게이트 모두 On ... Delegate 또는 On ... Event 로 표시한다.
+
+
+
+	// 2. API 관련
+
+	// 외부 API와 내부 API를 반드시 구분한다.
+
+	// 외부 API는 함수 끝에 아무것도 붙이지 않는다.
+
+	// 내부 API는 반드시 함수 끝에 _internal 이라고 붙인다.
+
+
+
+	// 3. RPC 관련
+
+	// 서버 RPC는 반드시 ServerRPC_ 로 시작한다.
+
+	// 클라이언트 RPC는 반드시 ClientRPC_로 시작한다.
+
+	// 멀티 캐스트는 반드시 MultiCast_로 시작한다.
+
+
+
+	// 4. 포인터 반환 타입 관련
+
+	// 만약 데이터 자체를 복사해서 주는 게 아니라 포인터로 반환하는 경우 반드시 함수 끝에 Ptr 이라고 명시한다.
+
+
+
+	// 5. 라이브러리화 시킨 함수의 경우, 인터페스 함수의 경우
+
+	// 전역에서 쓰거나 라이브러리화 시켰거나 인터페이스화시킨 함수의 경우 다음과 같은 컨벤션을 따른다.
+
+	// 2번과 3번을 지키되 라이브의 함수의 경우 _Lib 로 함수 명을 끝낸다.
+
+	// 2번과 3번을 지키되 인터페이스 함수의 경우 _Int 로 함수 명을 끝낸다.
+
+
+
+	// 5. 들어가는 인자는 반드시 In을 붙이고, 다시 빠져나오는 인자의 경우 Out을 붙인다.
+
+	// 예를 들어 어떤 아이템을 찾기 위해 int32 값이 필요하다면 "InItemID"
+
+	// 예를 들어 어떤 아이템을 찾으면 결과를 레퍼런스에 담아주고, 그걸 위해서 인자로 넘겨줘야 한다면 "OutItemData"
+
+
+
+	// 아래는 예시.
+
+	// 예시 : 아이템 데이터
+
+
+
+	// 이 아이템은 플레이어나 몬스터 공격으로 부서질 수 있는가?
+
+	// bool IsThisItemCanDestroyByAttack = false
+
+
+
+	// 아이템을 복제시키는 거리
+
+	// UPROPERTY(Replicated)
+
+	// float ItemReplicateDistance_Rep = 100.f;
+
+
+
+
+
+
+
+	// 아래는 예시.
+
+	// 예시 : 아이템 API
+
+
+
+	// 아이템 데이터 게터
+
+	// 외부 API ex) virtual ItemData GetItemData() override;
+
+
+
+	// 아이템 데이터를 찾는 내부 함수
+
+	// 내부 API ex) void FindItemData_internal(int32 InItemID, ItemData& OutItemData)
+
+
+	// 아이템 데이터 포인터 게터
+
+	// 포인터 반환인 경우 ex) virtual ItemData* GetItemDataPtr() override;
+
+
+
+	// 아이템 데이터 포인터 게터
+
+	// 라이브러리 경우 ex) ItemData* GetItemDataPtr_Lib
+
+
+
+	// 아이템 데이터 포인터 게터
+
+	// 인터페이스 경우 ex) virtual ItemData* GetItemDataPtr_Int() override;
+
+
+
+	// 아이템 데이터 게터
+
+	// RPC 경우 ex) ItemData ServerRPC_GetItemData();#pragma once
+
+	/**
+
+		*
